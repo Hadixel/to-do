@@ -100,6 +100,12 @@ form {
     transition: 0.2s ease;
 }
 
+.task.dragging {
+    opacity: 0.4;
+    border: 1px dashed var(--accent-yellow);
+    background: rgba(28, 10, 66, 0.6);
+}
+
 .delete-btn {
     background: none;
     border: none;
@@ -122,12 +128,16 @@ form {
     border: 2px solid var(--grayed-out);
     border-radius: 50%;
     min-height: 20px;
-    min-height: 20px;
+    min-width: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
     transition: 0.2s ease;
+}
+
+.checkbox-container:hover {
+    border-color: var(--accent-yellow);
 }
 
 .checkbox-container svg {
@@ -150,6 +160,7 @@ input[type="checkbox"]:checked ~ .checkbox-container svg {
 input[type="checkbox"]:checked ~ .task-text {
     text-decoration: line-through;
     color: var(--grayed-out);
+    opacity: 0.6;
 }
 
 @media only screen and (max-width: 768px) {
